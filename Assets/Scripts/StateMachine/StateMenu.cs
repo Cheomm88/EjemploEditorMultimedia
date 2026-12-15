@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class StateMenu : IState
 {
-    void IState.Enter(MenuBehaviour brain)
+    public void Enter(MenuBehaviour brain)
     {
         //OCutlar todo y mostrar el menú inferior
     }
 
-    void IState.Excecute(MenuBehaviour brain)
+    public void Excecute(MenuBehaviour brain)
     {
         //NADA
     }
 
-    void IState.Exit(MenuBehaviour brain)
+    public void Exit(MenuBehaviour brain)
     {
         //Cerrar menu inferior.
     }
