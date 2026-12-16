@@ -20,25 +20,34 @@ public class StateMover : MonoBehaviour, IState
         }
         else
         {
-            if (Input.GetMouseButton(0))
-            {
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                RaycastHit hit;
-                followerObject.SetActive(false);
-                if (Physics.Raycast(ray, out hit))
-                {
-                    followerObject.transform.position = hit.point;
-                }
-                followerObject.SetActive(true);
-            }
+            MoverObjeto();
         }
 
+        SoltarObjeto();
+    }
+
+    void MoverObjeto()
+    {
+        if (Input.GetMouseButton(0))
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+            followerObject.SetActive(false);
+            if (Physics.Raycast(ray, out hit))
+            {
+                followerObject.transform.position = hit.point;
+            }
+            followerObject.SetActive(true);
+        }
+
+    }
+    void SoltarObjeto()
+    {
         if (Input.GetMouseButtonUp(0))
         {
             followerObject = null;
             InfoDetail.Instance.ShowMessage("Clica en un objeto para moverlo o pulsa el suelo para salir.");
         }
-
     }
 
     void SeleccionarObjeto()

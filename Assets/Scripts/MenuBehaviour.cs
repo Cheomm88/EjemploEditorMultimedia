@@ -59,13 +59,11 @@ public class MenuBehaviour : MonoBehaviour
     }
     public void ClickRotar()
     {
-        Debug.Log("Hizo click en rotar");
+        CambiarEstado(new StateRotar());
     }
     public void ClickMover()
     {
-        CambiarEstado(new StateMover());
-        
-
+        CambiarEstado(new StateMover());        
     }
 
     public void SetPrefab(GameObject prefab)

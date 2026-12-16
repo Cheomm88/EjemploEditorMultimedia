@@ -22,7 +22,6 @@ public class InfoDetail : MonoBehaviour
 
     public void ShowMessage(string text)
     {
-        Debug.Log("Mostrar panel");
         _panel.SetActive(true);
 
         LeanTween.moveY(_panel, -100f, 0.0f);
@@ -41,7 +40,6 @@ public class InfoDetail : MonoBehaviour
         LeanTween.moveY(_panel, -100f, animTime).setOnComplete(() => {
 
             _panel.SetActive(false);
-            Debug.Log("Mostrar desactivar");
         });
         
     }
