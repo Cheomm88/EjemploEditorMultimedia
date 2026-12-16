@@ -9,11 +9,11 @@ public class MenuBehaviour : MonoBehaviour
     public GameObject panelCreate;
 
     [SerializeField]
-    GameObject panelColors;
+    public GameObject panelColors;
 
     public GameObject selectedPrefab;
 
-    //public Material selectedMaterial;
+    public Material selectedMaterial;
 
     private IState estadoActual;
 
@@ -57,6 +57,11 @@ public class MenuBehaviour : MonoBehaviour
     {
         Debug.Log("Hizo click en borrar");
     }
+    public void ClickCustom()
+    {
+        CambiarEstado(new StateCustom());
+    }
+
     public void ClickRotar()
     {
         CambiarEstado(new StateRotar());
@@ -69,5 +74,10 @@ public class MenuBehaviour : MonoBehaviour
     public void SetPrefab(GameObject prefab)
     { 
         selectedPrefab = prefab; 
+    }
+
+    public void SetMaterial(Material mat)
+    {
+        selectedMaterial = mat;
     }
 }
