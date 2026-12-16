@@ -3,18 +3,55 @@ using UnityEngine;
 public class MenuBehaviour : MonoBehaviour
 {
     [SerializeField]
-    GameObject panelMenu;
+    public GameObject panelMenu;
 
     [SerializeField]
-    GameObject panelCreate;
+    public GameObject panelCreate;
+
+    [SerializeField]
+    GameObject panelColors;
+
+    public GameObject selectedPrefab;
+
+    //public Material selectedMaterial;
+
+    private IState estadoActual;
 
     private void Start()
     {
-        InfoDetail.Instance.HideMessage(0.0f);
+        CambiarEstado(new StateMenu());
+    }
+
+    private void Update()
+    {
+        if (estadoActual != null) {
+            estadoActual.Excecute(this);
+        }
+    }
+
+    public void CambiarEstado(IState estado)
+    {
+        if (estadoActual != null)
+        {
+            estado.Exit(this);
+        }
+
+        estadoActual = estado;
+        estadoActual.Enter(this);
+    }
+
+
+    public void HideAll()
+    {
+        InfoDetail.Instance.HideNoAnim();
+        panelCreate.SetActive(false);
+        panelColors.SetActive(false);
+        panelMenu.SetActive(false);
+
     }
     public void ClickCrear()
     {
-        Debug.Log("Hizo click en crear");
+       CambiarEstado(new StateMenuCrear());
     }
     public void ClickBorrar()
     {
@@ -26,8 +63,13 @@ public class MenuBehaviour : MonoBehaviour
     }
     public void ClickMover()
     {
-        Debug.Log("Hizo click en Mover");
+        CambiarEstado(new StateMover());
         
 
+    }
+
+    public void SetPrefab(GameObject prefab)
+    { 
+        selectedPrefab = prefab; 
     }
 }

@@ -14,7 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: UI_Table
   m_TableCollectionNameGuidString: 76bce4fbf6650d14380c8b692b2b1410
-  m_Entries: []
+  m_Entries:
+  - m_Id: 335276546686976
+    m_Key: _Create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335297920860160
+    m_Key: _Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335313150377984
+    m_Key: _Rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335335162085376
+    m_Key: _Delete
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

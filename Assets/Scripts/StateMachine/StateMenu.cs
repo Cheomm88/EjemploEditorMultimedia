@@ -4,7 +4,10 @@ public class StateMenu : IState
 {
     public void Enter(MenuBehaviour brain)
     {
-        //OCutlar todo y mostrar el menú inferior
+        //OCutlar todo 
+        brain.HideAll();
+        //Mostrar el menú inferior
+        brain.panelMenu.SetActive(true);
     }
 
     public void Excecute(MenuBehaviour brain)
@@ -15,5 +18,8 @@ public class StateMenu : IState
     public void Exit(MenuBehaviour brain)
     {
         //Cerrar menu inferior.
+        brain.panelMenu.SetActive(false);
     }
+
+   
 }

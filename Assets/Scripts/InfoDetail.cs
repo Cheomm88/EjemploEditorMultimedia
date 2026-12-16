@@ -22,17 +22,26 @@ public class InfoDetail : MonoBehaviour
 
     public void ShowMessage(string text)
     {
-        LeanTween.moveY(_panel, -100f, 0.0f);
-        LeanTween.moveY(_panel, 165f, 0.5f);
-        _textInfo.text = text;
+        Debug.Log("Mostrar panel");
         _panel.SetActive(true);
+
+        LeanTween.moveY(_panel, -100f, 0.0f);
+        LeanTween.moveY(_panel, 100f, 0.5f);
+        _textInfo.text = text;
+    }
+
+    public void HideNoAnim()
+    {
+        _panel.SetActive(false);
     }
 
     public void HideMessage(float animTime)
     {
+        Debug.Log("Mostrar ocultar " + animTime);
         LeanTween.moveY(_panel, -100f, animTime).setOnComplete(() => {
 
             _panel.SetActive(false);
+            Debug.Log("Mostrar desactivar");
         });
         
     }
